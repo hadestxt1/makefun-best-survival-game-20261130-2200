@@ -1,0 +1,40 @@
+/* Emberfall Hollow — page frame.
+   The game draws itself on a fixed 1280x720 canvas; this sheet only
+   centres that canvas on a deep-green backdrop and scales it to fit
+   the window while keeping its shape, so mouse aim stays true. */
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: #14201a;
+  overflow: hidden;
+}
+
+#stage {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse at center, #1d2f24 0%, #101a13 78%);
+}
+
+#game {
+  display: block;
+  width: min(100vw, 177.78vh);
+  height: min(56.25vw, 100vh);
+  touch-action: none;
+  cursor: crosshair;
+  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.55);
+}
+
+/* Read aloud by screen readers, never shown. */
+#status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
